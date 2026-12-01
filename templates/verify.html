@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Verify Certificate{% endblock %}
+{% block content %}
+<h2 class="mb-3">Verify a certificate</h2>
+<form method="post" class="card card-body mb-4">
+  <label class="form-label">Certificate ID</label>
+  <input class="form-control mb-3" name="certificate_id" required>
+  <p class="text-muted mb-2">Optional: enter the details printed on the certificate to compare them with the original.</p>
+  <div class="row g-3">
+    <div class="col-md-4"><input class="form-control" name="student_name" placeholder="Student name"></div>
+    <div class="col-md-4"><input class="form-control" name="course" placeholder="Course name"></div>
+    <div class="col-md-4"><input type="date" class="form-control" name="issue_date"></div>
+  </div>
+  <button class="btn btn-primary mt-3 align-self-start">Verify</button>
+</form>
+
+{% if result %}
+<div class="card {{ 'result-ok' if result.ok else 'result-fail' }}"><div class="card-body">
+  {% if result.ok %}
+    <h4 class="text-success">✔ Certificate Verified</h4>
+  {% else %}
+    <h4 class="text-danger">✘ Verification Failed</h4>
+    <p>{{ result.message }}</p>
+  {% endif %}
+  {% if result.cert %}
+    <table class="table table-sm mb-2">
+      <tr><th>Certificate ID</th><td>{{ result.cert.certificate_id }}</td></tr>
+      <tr><th>Student</th><td>{{ result.cert.student_name }}</td></tr>
+      <tr><th>Course</th><td>{{ result.cert.course }}</td></tr>
+      <tr><th>Issue date</th><td>{{ result.cert.issue_date }}</td></tr>
+      <tr><th>Block #</th><td>{{ result.block.index }}</td></tr>
+      <tr><th>Block hash</th><td class="hash">{{ result.block.hash }}</td></tr>
+    </table>
+  {% endif %}
+</div></div>
+{% endif %}
+{% endblock %}

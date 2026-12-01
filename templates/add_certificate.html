@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Add Certificate{% endblock %}
+{% block content %}
+<h2 class="mb-3">Register a certificate</h2>
+<form method="post" class="card card-body mb-4">
+  <div class="row g-3">
+    <div class="col-md-6"><label class="form-label">Certificate ID</label>
+      <input class="form-control" name="certificate_id" value="{{ form.certificate_id or '' }}" required></div>
+    <div class="col-md-6"><label class="form-label">Student name</label>
+      <input class="form-control" name="student_name" value="{{ form.student_name or '' }}" required></div>
+    <div class="col-md-6"><label class="form-label">Course name</label>
+      <input class="form-control" name="course" value="{{ form.course or '' }}" required></div>
+    <div class="col-md-6"><label class="form-label">Issue date</label>
+      <input type="date" class="form-control" name="issue_date" value="{{ form.issue_date or '' }}" required></div>
+  </div>
+  <button class="btn btn-primary mt-3 align-self-start">Issue certificate</button>
+</form>
+
+{% if new_block %}
+<div class="card block-card"><div class="card-body">
+  <h5>Block #{{ new_block.index }} created</h5>
+  <p class="mb-1"><b>Certificate hash:</b> <span class="hash">{{ new_block.data.certificate_hash }}</span></p>
+  <p class="mb-1"><b>Previous hash:</b> <span class="hash">{{ new_block.previous_hash }}</span></p>
+  <p class="mb-0"><b>Block hash:</b> <span class="hash">{{ new_block.hash }}</span></p>
+</div></div>
+{% endif %}
+{% endblock %}

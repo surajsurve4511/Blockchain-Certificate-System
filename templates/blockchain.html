@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Blockchain{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Blockchain ({{ blocks|length }} blocks)</h2>
+  <a href="{{ url_for('validate_chain') }}" class="btn btn-outline-primary">Check chain integrity</a>
+</div>
+{% for b in blocks %}
+<div class="card block-card mb-3"><div class="card-body">
+  <h5>Block #{{ b.index }}</h5>
+  <p class="mb-1"><b>Timestamp:</b> {{ b.timestamp }}</p>
+  <p class="mb-1"><b>Data:</b> <span class="hash">{{ b.data }}</span></p>
+  <p class="mb-1"><b>Previous hash:</b> <span class="hash">{{ b.previous_hash }}</span></p>
+  <p class="mb-0"><b>Hash:</b> <span class="hash">{{ b.hash }}</span></p>
+</div></div>
+{% endfor %}
+{% endblock %}

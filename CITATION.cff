@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Blockchain-Certificate-System in your research, academic institution, or software, please cite it using the metadata below."
+title: "Blockchain-Certificate-System: Self-Hosted Tamper-Proof Academic & Credential Verification Ledger"
+version: 0.1.0
+date-released: 2026-12-01
+authors:
+  - family-names: "Surve"
+    given-names: "Suraj Prakash"
+    alias: "surajsurve4511"
+repository-code: "https://github.com/surajsurve4511/Blockchain-Certificate-System"
+url: "https://github.com/surajsurve4511/Blockchain-Certificate-System"
+license: "AGPL-3.0-or-later"
+keywords:
+  - blockchain-certificate-verification
+  - tamper-proof-credentials
+  - sha256-hash-chain
+  - academic-certificate-verification
+  - flask-blockchain
+  - open-source-edtech
+  - credential-fraud-prevention

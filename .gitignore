@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+
+# Local SQLite database (auto-initialized on first run)
+certificates.db
+
+# Environment & IDE
+.env
+.env.*
+.vscode/
+.idea/

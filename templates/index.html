@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Dashboard</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card"><div class="card-body">
+    <div class="text-muted">Certificates issued</div><div class="fs-2">{{ certificates|length }}</div></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body">
+    <div class="text-muted">Total blocks</div><div class="fs-2">{{ total_blocks }}</div></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body">
+    <div class="text-muted">Chain status</div>
+    <div class="fs-5 {{ 'text-success' if chain_valid else 'text-danger' }}">
+      {{ '✔ Valid' if chain_valid else '✘ Tampered' }}</div>
+    <small class="text-muted">{{ chain_message }}</small>
+    <div><a href="{{ url_for('validate_chain') }}" class="btn btn-sm btn-outline-primary mt-2">Run integrity check</a></div>
+  </div></div></div>
+</div>
+
+<h5>Issued certificates</h5>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Certificate ID</th><th>Student</th><th>Course</th><th>Issue date</th></tr></thead>
+  <tbody>
+  {% for c in certificates %}
+    <tr><td>{{ c.certificate_id }}</td><td>{{ c.student_name }}</td><td>{{ c.course }}</td><td>{{ c.issue_date }}</td></tr>
+  {% else %}
+    <tr><td colspan="4" class="text-muted">No certificates yet. <a href="{{ url_for('add_certificate') }}">Add one</a>.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
